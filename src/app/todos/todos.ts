@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TodoService } from '../services/todos.service';
+import { Todo } from '../models/todo.type';
 
 @Component({
   selector: 'app-todos',
@@ -7,5 +9,6 @@ import { Component } from '@angular/core';
   styleUrl: './todos.scss',
 })
 export class Todos {
-
+  todoService = inject(TodoService);
+  todoItems: Array<Todo> = this.todoService.todoItems;
 }
